@@ -1,5 +1,14 @@
+import { Draggable } from "gsap/Draggable";
+import gsap from "gsap";
+
 import Dock from "@/components/Dock";
-import { Chocolate_Classical_Sans } from "next/font/google";
+import BoardWindow from "@/windows/Board";
+
+gsap.registerPlugin(Draggable);
+
+
+
+
 
 export default function Desktop() {
     return(
@@ -7,6 +16,8 @@ export default function Desktop() {
         className="w-dvw overflow-hidden h-dvh bg-blue-300"
         >
             <Dock/>
+
+            <BoardWindow/>
         </div>
     );
 }
