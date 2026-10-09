@@ -1,0 +1,26 @@
+import Image from "next/image";
+import { CrtScreen } from "./CtrScreen"; // tenías "CtrScreen" (typo)
+
+export default function Background() {
+  return (
+    <div className="fixed inset-0 -z-10">
+      <CrtScreen
+        width="100%"
+        height="100%"
+        lightColorFirst="#d2b48c"   // centro: marrón claro
+        lightColorSecond="#c4a47c"  // bordes: casi igual, viñeta muy suave
+        lineColor="#8b6b4a0d"       // líneas: marrón con ~5% de opacidad
+        lineHeight="2px"            // líneas más finas
+        scanColor="#8b6b4a1a"       // barra de barrido: ~10% de opacidad
+        className="m-0! flex flex-col items-center justify-center gap-6 sepia-[.5] brightness-75 saturate-50"
+      >
+        <Image
+          src="/icons/logoMadrid.png"
+          alt="logo madrid"
+          width={300}
+          height={300}
+        />
+      </CrtScreen>
+    </div>
+  );
+}

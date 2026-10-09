@@ -1,2 +1,11 @@
+@import url("https://fonts.googleapis.com/css2?family=Workbench&display=swap");
 @import "tailwindcss";
 
+@theme {
+  --font-workbench: "Workbench", sans-serif;
+}
+
+@keyframes scan-line {
+  from { top: -100%; }
+  to   { top: 100%; }
+}

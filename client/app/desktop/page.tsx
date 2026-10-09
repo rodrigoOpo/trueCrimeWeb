@@ -3,6 +3,7 @@ import gsap from "gsap";
 
 import Dock from "@/components/Dock";
 import BoardWindow from "@/windows/Board";
+import Background from "@/components/Background";
 
 gsap.registerPlugin(Draggable);
 
@@ -12,12 +13,11 @@ gsap.registerPlugin(Draggable);
 
 export default function Desktop() {
     return(
-        <div
-        className="w-dvw overflow-hidden h-dvh bg-blue-300"
-        >
+        <>
+            <Background/>
             <Dock/>
 
             <BoardWindow/>
-        </div>
+        </>
     );
 }

@@ -99,8 +99,6 @@ export default function Dock () {
     }, []);
 
 
-
-
     const toggleApp = (app: any) => {   
         if(!app.canOpen) return;
 
