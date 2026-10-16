@@ -19,10 +19,15 @@ interface WindowStore {
 
 
 const WINDOW_CONFIG: Record<string, WindowState> = {
+    //dock windows
     radio: {isOpen:false, zIndex: INITIAL_Z_INDEX, data:null},
     db: {isOpen:false, zIndex: INITIAL_Z_INDEX, data:null},
     map: {isOpen:false, zIndex: INITIAL_Z_INDEX, data:null},
     board: {isOpen:false, zIndex: INITIAL_Z_INDEX, data:null},
+
+    //navbar windows
+    settings: {isOpen:false, zIndex: INITIAL_Z_INDEX, data:null},
+    music: {isOpen:false, zIndex: INITIAL_Z_INDEX, data: null},
 }
 
 
@@ -54,5 +59,6 @@ const useWindowStore = create<WindowStore>()(
 
     })),
 );
+
 
 export default useWindowStore;

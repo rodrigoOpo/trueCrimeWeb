@@ -1,0 +1,42 @@
+"use client"
+
+import WindowWrapper from "@/hoc/WindowWrapper"
+import WindowControlls from "@/components/WindowControlls"
+
+function Radio () {
+    return(
+        <section
+        className="w-xl absolute top-32 left-1/12 bg-white/40 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden"
+        >
+            <div
+            id="header"
+            className="flex items-center justify-between px-4 py-3 rounded-t-lg bg-white/50 border-b border-gray-200 select-none text-sm text-gray-400"
+            >
+                <WindowControlls target="board"/>
+                <h1>Board Table</h1>
+            </div>
+        
+            <div
+            id="body"
+            className="text-sm font-roboto p-5"
+            >
+                <p
+                className="py-5 my-5 border-y border-dashed space-y-1"
+                >
+                    aqui esta el grueso de la app
+                </p>
+            </div>
+        
+            <div
+            id="footer"
+            className="p-5"
+            >
+                <p>aqui aparece info adicional y otras cosas secundarias</p>
+            </div>
+        </section>
+    );    
+}
+
+const RadioWindow = WindowWrapper({Component:Radio, windowKey:'radio'});
+
+export default RadioWindow;

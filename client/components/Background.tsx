@@ -1,5 +1,12 @@
 import Image from "next/image";
 import { CrtScreen } from "./CtrScreen"; // tenías "CtrScreen" (typo)
+import Navbar from "./Navbar";
+
+
+/**
+ * 
+ * tal vez meter navbar, dock y las terminales dentro de background para que el efecto ctr les aplique
+ */
 
 export default function Background() {
   return (
@@ -14,6 +21,7 @@ export default function Background() {
         scanColor="#8b6b4a1a"       // barra de barrido: ~10% de opacidad
         className="m-0! flex flex-col items-center justify-center gap-6 sepia-[.5] brightness-75 saturate-50"
       >
+
         <Image
           src="/icons/logoMadrid.png"
           alt="logo madrid"

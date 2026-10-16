@@ -23,7 +23,7 @@ export default function WindowWrapper({Component, windowKey}: Props) {
         const { isOpen, zIndex } = windows[windowKey];
         const ref = useRef<HTMLElement>(null);
 
-
+        //animación para abrir ventana
         useGSAP(()=> {
             const el = ref.current;
             if(!el || !isOpen) return;
@@ -32,10 +32,11 @@ export default function WindowWrapper({Component, windowKey}: Props) {
 
             gsap.fromTo(el,
                 {scale:0.6, opacity:0, y:40},
-                {scale:1, opacity:1, y:0, duration:0.6, ease: "power3.out"}
+                {scale:1, opacity:1, y:0, x: "random(0, 500)", duration:0.6, ease: "power3.out"}
             )
         }, [isOpen])
 
+        //animación para arrastrar ventana
         useGSAP(()=> {
             const el = ref.current;
             if(!el) return;
@@ -44,12 +45,14 @@ export default function WindowWrapper({Component, windowKey}: Props) {
             return () => instance.kill();
         }, [])
 
+        //muestra u oculta el elemento cuando isOpen cambia
         useLayoutEffect(()=> {
             const el = ref.current;
             if(!el) return;
             el.style.display = isOpen ? "block" : "none";
         }, [isOpen])
 
+        
         return(
             <section
             id={windowKey}
