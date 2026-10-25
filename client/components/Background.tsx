@@ -1,14 +1,19 @@
+"use client"
+
 import Image from "next/image";
 import { CrtScreen } from "./CtrScreen"; // tenías "CtrScreen" (typo)
-import Navbar from "./Navbar";
-
+import useBackgroundStore from "@/store/background";
 
 /**
  * 
  * tal vez meter navbar, dock y las terminales dentro de background para que el efecto ctr les aplique
  */
 
+
 export default function Background() {
+
+  const {current} = useBackgroundStore();
+
   return (
     <div className="fixed inset-0 -z-10">
       <CrtScreen
@@ -23,8 +28,8 @@ export default function Background() {
       >
 
         <Image
-          src="/icons/logoMadrid.png"
-          alt="logo madrid"
+          src={current.url}
+          alt={current.id}
           width={300}
           height={300}
         />

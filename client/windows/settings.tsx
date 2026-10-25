@@ -1,11 +1,15 @@
 "use client"
-import useWindowStore from "@/store/window";
 
 import WindowControlls from "@/components/WindowControlls";
 import WindowWrapper from "@/hoc/WindowWrapper";
+import Image from "next/image";
+import useBackgroundStore from "@/store/background";
+
+
 
 function Settings () {
 
+    const {toggleBackground, background} = useBackgroundStore();
 
     return(
         <section className="w-xl absolute top-32 left-1/12 bg-white/40 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden">
@@ -26,6 +30,37 @@ function Settings () {
                 >
                     aqui esta el grueso de la app
                 </p>
+            </div>
+
+            <div
+            id="body"
+            className="text-sm font-roboto p-5    py-5 my-5 border-y border-dashed space-y-1"
+            >
+                <h1>Wallpaper</h1>
+                <p
+                className="font-extralight"
+                >
+                    pick a background. Theme accents will shift to match.
+                </p>
+                <ul>
+                    {background.map((wallpaper)=>(  
+                        <li
+                        key={wallpaper.id}
+                        >
+                            <button
+                            onClick={()=>toggleBackground(wallpaper.url, wallpaper.id)}
+                            >
+                                    <Image
+                                    width={50}
+                                    height={50}
+                                    alt={wallpaper.id}
+                                    src={wallpaper.url}
+                                    />
+                            </button>
+                        </li>                  
+                    ))}
+                </ul>
+
             </div>
 
             <div
