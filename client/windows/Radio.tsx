@@ -6,13 +6,13 @@ import WindowControlls from "@/components/WindowControlls"
 function Radio () {
     return(
         <section
-        className="w-xl absolute top-32 left-1/12 bg-white/40 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden"
+        className="w-full h-full bg-white/40 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden"
         >
             <div
             id="header"
             className="flex items-center justify-between px-4 py-3 rounded-t-lg bg-white/50 border-b border-gray-200 select-none text-sm text-gray-400"
             >
-                <WindowControlls target="board"/>
+                <WindowControlls target="radio"/>
                 <h1>Board Table</h1>
             </div>
         

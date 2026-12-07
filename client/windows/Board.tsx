@@ -7,7 +7,7 @@ function Board() {
 
     return(
         <section
-        className="w-xl absolute top-32 left-1/12 bg-white/40 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden"
+        className="w-full h-full bg-white/40 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden"
         >
             <div
             id="header"

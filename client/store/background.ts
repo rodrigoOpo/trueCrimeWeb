@@ -12,18 +12,19 @@ interface BackgroundStore {
     toggleBackground: (bgUrl:string, bgAlt:string) => void;
 }
 
+
 const BACKGROUND_LINKS: Background[] = [
     {
         id:"ducks",
-        url:"/wallpapers/1.png"
+        url:"/wallpapers/deer.png"
     },
     {
         id:"tree",
-        url:"/wallpapers/2.png"
+        url:"/wallpapers/fruta.png"
     },
     {
         id:"cat",
-        url:"/wallpapers/3.png"
+        url:"/wallpapers/police.png"
     },
 
 ]

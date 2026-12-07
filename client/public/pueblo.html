@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mapa del pueblo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#d9c9a3;--ink:#3b342b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:var(--bg)}
+body{overflow:hidden;font-family:'Special Elite','Courier New',monospace}
+#view{position:relative;width:100%;height:100%;overflow:hidden;cursor:grab;touch-action:none}
+#view:active{cursor:grabbing}
+#map{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+svg{display:block}
+.hint{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));color:#6b5f4a;font-size:12px;pointer-events:none;letter-spacing:.05em}
+.fog{animation:drift 45s ease-in-out infinite alternate}
+.fog.b{animation-duration:60s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(100px)}}
+.lbl{font-family:'Special Elite',monospace;fill:#3b342b}
+@media (prefers-reduced-motion:reduce){.fog{animation:none}}
+</style>
+</head>
+<body>
+<div id="view"><div id="map">
+<svg id="svg" width="1800" height="1100" viewBox="0 0 1800 1100" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%">
+    <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="6"/>
+  </filter>
+  <filter id="roughS" x="-3%" y="-3%" width="106%" height="106%">
+    <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="8" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/>
+  </filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="2"/>
+    <feColorMatrix values="0 0 0 0 .25  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .55 -.12"/>
+  </filter>
+  <filter id="stain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".005" numOctaves="4" seed="11"/>
+    <feColorMatrix values="0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  0 0 0 2.2 -.95"/>
+  </filter>
+  <filter id="blur"><feGaussianBlur stdDeviation="32"/></filter>
+  <radialGradient id="burn" cx="50%" cy="50%" r="72%">
+    <stop offset="55%" stop-color="#2a1608" stop-opacity="0"/>
+    <stop offset="88%" stop-color="#2a1608" stop-opacity=".5"/>
+    <stop offset="100%" stop-color="#120a04" stop-opacity=".92"/>
+  </radialGradient>
+  <linearGradient id="crv" x1="0" x2="1">
+    <stop offset="0" stop-color="#000" stop-opacity="0"/>
+    <stop offset=".47" stop-color="#000" stop-opacity=".16"/>
+    <stop offset=".5" stop-color="#fff" stop-opacity=".25"/>
+    <stop offset=".53" stop-color="#000" stop-opacity=".1"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="crh" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#000" stop-opacity="0"/>
+    <stop offset=".47" stop-color="#000" stop-opacity=".16"/>
+    <stop offset=".5" stop-color="#fff" stop-opacity=".25"/>
+    <stop offset=".53" stop-color="#000" stop-opacity=".1"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+
+<rect width="1800" height="1100" fill="#d9c9a3"/>
+<rect width="1800" height="1100" filter="url(#stain)"/>
+<rect width="1800" height="1100" filter="url(#grain)"/>
+
+<g id="streets" filter="url(#rough)" fill="none" stroke="#3b342b"></g>
+<g id="houses" filter="url(#roughS)" stroke="#3b342b" stroke-width="1.5"></g>
+<g id="labels" class="lbl" text-anchor="middle"></g>
+
+<g filter="url(#blur)" fill="#efe7d3">
+  <ellipse class="fog" cx="380" cy="620" rx="320" ry="70" opacity=".5"/>
+  <ellipse class="fog b" cx="1150" cy="470" rx="360" ry="65" opacity=".42"/>
+  <ellipse class="fog" cx="1350" cy="700" rx="330" ry="60" opacity=".4"/>
+  <ellipse class="fog b" cx="650" cy="300" rx="300" ry="55" opacity=".32"/>
+  <ellipse class="fog" cx="900" cy="880" rx="340" ry="55" opacity=".32"/>
+</g>
+
+
+<rect width="1800" height="1100" fill="url(#crv)" transform="translate(-450 0)"/>
+<rect width="1800" height="1100" fill="url(#crv)" transform="translate(450 0)"/>
+<rect width="1800" height="1100" fill="url(#crh)" transform="translate(0 -160)"/>
+</svg>
+
+<img src="/images/camara.png" alt="Periodista"
+     style="position:absolute; left:700px; top:480px; width:80px; pointer-events:none;">
+
+<img src="/images/cruzRoja.png" alt="cruz"
+     style="position:absolute; left:500px; top:400px; width:60px; pointer-events:none;">
+
+</div></div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  var seed=7;function rnd(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
+  function R(a,b){return a+rnd()*(b-a);}
+  function yc(x){return 550+26*Math.sin(x/280)+10*Math.sin(x/110);}
+
+  var streets=document.getElementById('streets'),houses=document.getElementById('houses'),labels=document.getElementById('labels');
+  var fill=el('g',{opacity:.17},streets);
+  var d='',dn='',ds='';
+  for(var x=-20;x<=1820;x+=20){var c=(x>-20?'L':'M');d+=c+x+' '+yc(x).toFixed(1)+' ';dn+=c+x+' '+(yc(x)-45).toFixed(1)+' ';ds+=c+x+' '+(yc(x)+45).toFixed(1)+' ';}
+  el('path',{d:d,'stroke-width':90,'stroke-linecap':'butt'},fill);
+  el('path',{d:dn,'stroke-width':2.5},streets);
+  el('path',{d:ds,'stroke-width':2.5},streets);
+  el('path',{d:d,'stroke-width':1.8,'stroke-dasharray':'24 18'},streets);
+
+  var alleys=[
+    {x:520,s:-1,len:330},{x:830,s:-1,len:250},{x:1260,s:-1,len:380},{x:1680,s:-1,len:300},
+    {x:440,s:1,len:330},{x:900,s:1,len:380},{x:1380,s:1,len:260},{x:1650,s:1,len:330}
+  ];
+  var names=['C. DEL POZO','C. SAUCES','C. DEL MOLINO','C. CIEGA','C. LAVANDERAS','C. DE LA FRAGUA','C. ESTRECHA','C. DEL OLMO'];
+  alleys.forEach(function(a,i){
+    var y0=yc(a.x)+a.s*45,y1=yc(a.x)+a.s*(45+a.len);
+    a.y0=Math.min(y0,y1);a.y1=Math.max(y0,y1);
+    el('line',{x1:a.x,y1:yc(a.x),x2:a.x,y2:y1,'stroke-width':28},fill);
+    el('line',{x1:a.x-14,y1:y0,x2:a.x-14,y2:y1,'stroke-width':2},streets);
+    el('line',{x1:a.x+14,y1:y0,x2:a.x+14,y2:y1,'stroke-width':2},streets);
+    var my=(y0+y1)/2;
+    var t=el('text',{x:a.x,y:my,'font-size':10,transform:'rotate(-90 '+a.x+' '+my+')',opacity:.8,'letter-spacing':2},labels);
+    t.textContent=names[i];
+  });
+
+  var placed=[];
+  function hit(a,b,m){return a.x1<b.x2+m&&a.x2>b.x1-m&&a.y1<b.y2+m&&a.y2>b.y1-m;}
+  function ridge(g,x,y,w,h){
+    if(w>=h)el('line',{x1:x+3,y1:y+h/2,x2:x+w-3,y2:y+h/2,'stroke-width':1,opacity:.7},g);
+    else el('line',{x1:x+w/2,y1:y+3,x2:x+w/2,y2:y+h-3,'stroke-width':1,opacity:.7},g);
+  }
+
+  var fixed=[
+    {n:'IGLESIA',cx:300,s:-1,w:130,h:115,cross:1},
+    {n:'BOTICA',cx:980,s:-1,w:90,h:72},
+    {n:'TIENDA',cx:1150,s:-1,w:96,h:72},
+    {n:'ESTACIÓN',cx:1500,s:-1,w:170,h:82},
+    {n:'COLEGIO',cx:210,s:1,w:180,h:110},
+    {n:'HOTEL',cx:700,s:1,w:160,h:100},
+    {n:'PLAZA',cx:1080,s:1,w:170,h:110,plaza:1},
+    {n:'CLÍNICA',cx:1520,s:1,w:130,h:105}
+  ];
+  fixed.forEach(function(f){
+    var x=f.cx-f.w/2,y=f.s<0?yc(f.cx)-58-f.h:yc(f.cx)+58;
+    placed.push({x1:x,y1:y,x2:x+f.w,y2:y+f.h});
+    var ty=y+f.h/2+4;
+    if(f.plaza){
+      el('rect',{x:x,y:y,width:f.w,height:f.h,fill:'none','stroke-dasharray':'6 5','stroke-width':1.5},houses);
+      el('circle',{cx:f.cx,cy:y+f.h/2-12,r:14,fill:'#c4b38a','fill-opacity':.6,'stroke-width':1.5},houses);
+      el('circle',{cx:f.cx,cy:y+f.h/2-12,r:5,fill:'none','stroke-width':1},houses);
+      ty=y+f.h-10;
+    }else{
+      el('rect',{x:x,y:y,width:f.w,height:f.h,fill:'#a8956a','fill-opacity':.7,'stroke-width':2.4},houses);
+      ridge(houses,x,y,f.w,f.h);
+      if(f.cross){
+        el('rect',{x:x+f.w/2-14,y:y-24,width:28,height:24,fill:'#a8956a','fill-opacity':.7,'stroke-width':2},houses);
+        el('path',{d:'M'+f.cx+' '+(y-46)+' v22 M'+(f.cx-7)+' '+(y-39)+' h14','stroke-width':2,fill:'none'},houses);
+      }
+    }
+    var t=el('text',{x:f.cx,y:ty,'font-size':14,'letter-spacing':1.5},labels);t.textContent=f.n;
+    if(f.n==='IGLESIA')t.setAttribute('y',y+f.h/2+22);
+  });
+
+  for(var i=0;i<12000;i++){
+    var w=R(30,62),h=R(26,50);if(rnd()<.4){var q=w;w=h;h=q;}
+    var x=R(30,1770-w),y=R(90,1010-h);
+    var cx=x+w/2,cy=y+h/2,dx=(cx-900)/900,dy=(cy-550)/470,dd=Math.sqrt(dx*dx+dy*dy);
+    if(dd>.5&&rnd()<(dd-.5)*1.7)continue;
+    var bad=false;
+    [x,x+w/2,x+w].forEach(function(xx){var c=yc(xx);if(y<c+62&&y+h>c-62)bad=true;});
+    if(bad)continue;
+    for(var k=0;k<alleys.length;k++){var a=alleys[k];if(x<a.x+27&&x+w>a.x-27&&y<a.y1&&y+h>a.y0){bad=true;break;}}
+    if(bad)continue;
+    var adj=false,G=18;
+    [x,x+w/2,x+w].forEach(function(xx){var c=yc(xx);if((y>=c+62&&y<c+62+G)||(y+h<=c-62&&y+h>c-62-G))adj=true;});
+    for(var m=0;m<alleys.length&&!adj;m++){var b=alleys[m];if(y<b.y1&&y+h>b.y0&&((x>=b.x+27&&x<b.x+27+G)||(x+w<=b.x-27&&x+w>b.x-27-G)))adj=true;}
+    if(!adj)continue;
+    var r={x1:x,y1:y,x2:x+w,y2:y+h};
+    for(var j=0;j<placed.length;j++){if(hit(r,placed[j],8)){bad=true;break;}}
+    if(bad)continue;
+    placed.push(r);
+    var g=el('g',{transform:'rotate('+R(-3,3).toFixed(1)+' '+cx+' '+cy+')'},houses);
+    el('rect',{x:x,y:y,width:w,height:h,fill:'#b3a176','fill-opacity':R(.3,.75).toFixed(2)},g);
+    ridge(g,x,y,w,h);
+    if(rnd()<.3)el('rect',{x:x+w-9,y:y-5,width:7,height:7,fill:'#3b342b','fill-opacity':.5,'stroke-width':1},g);
+    else if(rnd()<.25)el('rect',{x:x+3,y:y+h,width:Math.min(w-6,22),height:6,fill:'none','stroke-width':1},g);
+  }
+
+  var mx=[520,1380];
+  mx.forEach(function(px){
+    var t=el('text',{x:px,y:yc(px)+6,'font-size':21,'letter-spacing':10,opacity:.9,transform:'rotate('+(Math.atan2(yc(px+1)-yc(px-1),2)*57.3).toFixed(1)+' '+px+' '+(yc(px)+6)+')'},labels);
+    t.textContent='CALLE  MAYOR';
+  });
+
+  var view=document.getElementById('view'),map=document.getElementById('map');
+  var W=1800,H=1100,s=1,tx=0,ty2=0,min=.3,max=3,pts={},pinch=0;
+  function apply(){var vw=view.clientWidth,vh=view.clientHeight;tx=Math.min(0,Math.max(vw-W*s,tx));ty2=Math.min(0,Math.max(vh-H*s,ty2));map.style.transform='translate('+tx+'px,'+ty2+'px) scale('+s+')';}
+  function fit(){var vw=view.clientWidth,vh=view.clientHeight;s=Math.max(vw/W,vh/H);min=s;tx=(vw-W*s)/2;ty2=(vh-H*s)/2;apply();}
+  function zoomAt(cx,cy,f){var n=Math.min(max,Math.max(min,s*f));f=n/s;tx=cx-(cx-tx)*f;ty2=cy-(cy-ty2)*f;s=n;apply();}
+  view.addEventListener('wheel',function(e){e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.12:.89);},{passive:false});
+  view.addEventListener('pointerdown',function(e){view.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};});
+  view.addEventListener('pointermove',function(e){
+    var p=pts[e.pointerId];if(!p)return;var ids=Object.keys(pts);
+    if(ids.length===2){var o=pts[ids[0]==e.pointerId?ids[1]:ids[0]];var dd=Math.hypot(e.clientX-o.x,e.clientY-o.y);if(pinch)zoomAt((e.clientX+o.x)/2,(e.clientY+o.y)/2,dd/pinch);pinch=dd;}
+    else{tx+=e.clientX-p.x;ty2+=e.clientY-p.y;apply();}
+    p.x=e.clientX;p.y=e.clientY;
+  });
+  function up(e){delete pts[e.pointerId];pinch=0;}
+  view.addEventListener('pointerup',up);view.addEventListener('pointercancel',up);
+  window.addEventListener('resize',fit);fit();
+})();
+</script>
+</body>
+</html>

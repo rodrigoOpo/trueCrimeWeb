@@ -3,17 +3,24 @@
 import WindowWrapper from "@/hoc/WindowWrapper";
 import WindowControlls from "@/components/WindowControlls";
 
+const elecciones = [
+    {action:"Agente 1 habla con los vecinos"},
+    {action:"Agente 2 interroga a los culpables"},
+    {action:"Agente 1 habla con los testigos"},
+    {action:"Agente 2 habla con las victimas del hospital"}
+]
+
 
 function Map () {
     return(
         <section
-            className="w-xl absolute top-32 left-1/12 bg-white/40 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden"
+            className="w-full h-full bg-white/40 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden"
         >
             <div
                 id="header"
                 className="flex items-center justify-between px-4 py-3 rounded-t-lg bg-white/50 border-b border-gray-200 select-none text-sm text-gray-400"
             >
-                <WindowControlls target="board"/>
+                <WindowControlls target="map"/>
                 <h1>Board Table</h1>
             </div>
         
@@ -24,7 +31,11 @@ function Map () {
                 <p
                 className="py-5 my-5 border-y border-dashed space-y-1"
                 >
-                    aqui esta el grueso de la app
+                    <iframe 
+                    src="/pueblo.html"
+                    title="mapa del pueblo"
+                    className="w-full h-full"
+                    ></iframe>
                 </p>
             </div>
         
@@ -32,7 +43,22 @@ function Map () {
             id="footer"
             className="p-5"
             >
-                <p>aqui aparece info adicional y otras cosas secundarias</p>
+                <p>Logs de la investigación:</p>
+                <ul className="font-light">
+                    <li>A las 21:00 ha ocurrido el crimen</li>
+                    <li>A las 22:00 llega la Guardia Civil</li>
+                    <li>A las 07:00 del día siguiente atrapan a los asesinos</li>
+                </ul>
+            </div>
+            <div>
+                <p>Acciones a tomar:</p>
+                <ul className="font-light">
+                    {elecciones.map(({action})=>(
+                        <li key={action}>
+                            <button onClick={()=>console.log("algo")}>{action}</button>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </section>
     );

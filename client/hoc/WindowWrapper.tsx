@@ -16,11 +16,10 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(Draggable, useGSAP);
 }
 
-
 export default function WindowWrapper({Component, windowKey}: Props) {
     const Wrapped = (props:any) => {
         const { focusWindow, windows } = useWindowStore();
-        const { isOpen, zIndex } = windows[windowKey];
+        const { isOpen, zIndex, maximized } = windows[windowKey];
         const ref = useRef<HTMLElement>(null);
 
         //animación para abrir ventana
@@ -31,19 +30,49 @@ export default function WindowWrapper({Component, windowKey}: Props) {
             el.style.display = 'block';
 
             gsap.fromTo(el,
-                {scale:0.6, opacity:0, y:40},
-                {scale:1, opacity:1, y:0, x: "random(0, 500)", duration:0.6, ease: "power3.out"}
+                {
+                    scale: 0.6,
+                    opacity: 0,
+                    y: 40,
+                    x: "random(0, 500)"
+                },
+                {
+                    scale: 1,
+                    opacity: 1,
+                    y: 0,
+                    x: 0,
+                    duration: 0.6,
+                    ease: "power3.out"
+                }
             )
         }, [isOpen])
 
         //animación para arrastrar ventana
         useGSAP(()=> {
+
             const el = ref.current;
+
             if(!el) return;
+
+            console.log({
+                maximized,
+                x: gsap.getProperty(el, "x"),
+                y: gsap.getProperty(el, "y"),
+                transform: getComputedStyle(el).transform
+            });
+
+            if(maximized) return;
+
             const [instance] = Draggable.create(el, {onPress: ()=> focusWindow(windowKey)})
 
-            return () => instance.kill();
-        }, [])
+
+            return () => {
+                instance.kill();
+            };
+        }, {
+            dependencies: [maximized],
+            revertOnUpdate: true
+        })
 
         //muestra u oculta el elemento cuando isOpen cambia
         useLayoutEffect(()=> {
@@ -58,9 +87,11 @@ export default function WindowWrapper({Component, windowKey}: Props) {
             id={windowKey}
             ref={ref}
             style={{zIndex}}
-            className="absolute"
+            className={
+                maximized ? "fixed inset-0" : "absolute top-20 left-24 w-150 h-100"
+            }
             >
-                <Component {... props}/>
+                <Component {... props} />
             </section>
         );
     };
