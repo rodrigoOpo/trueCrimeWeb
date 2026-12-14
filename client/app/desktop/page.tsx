@@ -4,7 +4,7 @@ import gsap from "gsap";
 import Dock from "@/components/Dock";
 import BoardWindow from "@/windows/Board";
 import MapWindow from "@/windows/Map";
-import RadioWindow from "@/windows/Radio";
+import MailWindow from "@/windows/Mail";
 import DataBaseWindow from "@/windows/DataBase";
 
 import Background from "@/components/Background";
@@ -33,7 +33,7 @@ export default function Desktop() {
 
             <BoardWindow/>
             <MapWindow/>
-            <RadioWindow/>
+            <MailWindow/>
             <DataBaseWindow/>
         </>
     );

@@ -14,8 +14,8 @@ interface DockApps {
 
 const dockApps = [
     {
-        id: "radio",
-        name:"Radio",
+        id: "mail",
+        name:"Mail",
         icon:"/images/finder.png",
         canOpen:true
     },

@@ -1,0 +1,109 @@
+
+
+[
+  {
+    "id": 1,
+    "titulo": "Reunión del proyecto",
+    "autor": "Carlos Méndez",
+    "asunto": "Reunión del viernes",
+    "cuerpo": "Hola, equipo. Quería confirmar que la reunión del proyecto tendrá lugar este viernes a las 10:00. Revisaremos los últimos cambios y definiremos las próximas tareas. Un saludo, Carlos."
+  },
+  {
+    "id": 2,
+    "titulo": "Documentación pendiente",
+    "autor": "María López",
+    "asunto": "Documentación de la API",
+    "cuerpo": "Buenos días. He terminado de revisar la documentación de la API. He encontrado algunos endpoints que necesitan una descripción más detallada. ¿Podrías echarles un vistazo cuando tengas tiempo?"
+  },
+  {
+    "id": 3,
+    "titulo": "Nueva notificación",
+    "autor": "GitHub",
+    "asunto": "New notification from GitHub",
+    "cuerpo": "You have a new notification in your GitHub account. A repository you are watching has received a new issue. Visit GitHub to review the discussion and participate."
+  },
+  {
+    "id": 4,
+    "titulo": "Un café pendiente",
+    "autor": "Pedro Sánchez",
+    "asunto": "¿Nos vemos esta semana?",
+    "cuerpo": "¡Buenas! Hace bastante tiempo que no hablamos. ¿Te apetece tomar un café esta semana? Tengo algunas cosas que contarte sobre el nuevo trabajo."
+  },
+  {
+    "id": 5,
+    "titulo": "Factura de noviembre",
+    "autor": "Laura Martín",
+    "asunto": "Factura #2026-114",
+    "cuerpo": "Adjunto encontrarás la factura correspondiente al mes de noviembre. El importe total es de 245,80 €. El plazo de pago finaliza el próximo 20 de diciembre. Gracias por tu colaboración."
+  },
+  {
+    "id": 6,
+    "titulo": "Actualización del sistema",
+    "autor": "Tech Support",
+    "asunto": "Mantenimiento programado",
+    "cuerpo": "Informamos de que el próximo domingo realizaremos tareas de mantenimiento en nuestros servidores. Durante ese periodo algunos servicios podrían experimentar interrupciones temporales."
+  },
+  {
+    "id": 7,
+    "titulo": "Propuesta de colaboración",
+    "autor": "Daniel Ruiz",
+    "asunto": "Proyecto web freelance",
+    "cuerpo": "Hola. He visto algunos de tus proyectos y me gustaría proponerte una colaboración para desarrollar una pequeña aplicación web. La idea es crear una plataforma de gestión de inventario para un comercio local. Si te interesa, podemos hablar de los detalles esta semana."
+  },
+  {
+    "id": 8,
+    "titulo": "Cambio de contraseña",
+    "autor": "Security Team",
+    "asunto": "Aviso de seguridad",
+    "cuerpo": "Se ha solicitado un cambio de contraseña en tu cuenta. Si has realizado esta acción, puedes ignorar este mensaje. Si no reconoces la solicitud, te recomendamos revisar la seguridad de tu cuenta."
+  },
+  {
+    "id": 9,
+    "titulo": "Fotos del viaje",
+    "autor": "Ana García",
+    "asunto": "Recuerdos del fin de semana",
+    "cuerpo": "¡Hola! Te envío algunas de las fotos que hicimos durante el viaje. La verdad es que fue un fin de semana estupendo. Tenemos que repetirlo pronto."
+  },
+  {
+    "id": 10,
+    "titulo": "Oferta de empleo",
+    "autor": "Recruitment Team",
+    "asunto": "Frontend Developer - Remote",
+    "cuerpo": "Hola. Hemos revisado tu perfil y creemos que podrías encajar en una posición de Frontend Developer. Buscamos conocimientos de React, TypeScript y Next.js. El puesto ofrece modalidad completamente remota. Si estás interesado, responde a este correo para concertar una entrevista."
+  },
+  {
+    "id": 11,
+    "titulo": "Pedido enviado",
+    "autor": "Shop Online",
+    "asunto": "Tu pedido ya está en camino",
+    "cuerpo": "¡Buenas noticias! Tu pedido #84921 ha salido de nuestro almacén. Puedes consultar el estado del envío desde tu cuenta. La entrega está prevista para los próximos tres días laborables."
+  },
+  {
+    "id": 12,
+    "titulo": "Ideas para el diseño",
+    "autor": "Elena Torres",
+    "asunto": "Diseño de la nueva interfaz",
+    "cuerpo": "He preparado varias propuestas para la nueva interfaz. Mi recomendación es mantener una estructura sencilla, utilizar una paleta de colores neutros y dar prioridad a la legibilidad. También creo que deberíamos reducir el número de elementos visibles en pantalla. ¿Qué te parece?"
+  },
+  {
+    "id": 13,
+    "titulo": "Confirmación de reserva",
+    "autor": "Hotel Central",
+    "asunto": "Reserva confirmada #HC3921",
+    "cuerpo": "Estimado cliente: Su reserva ha sido confirmada correctamente. Entrada: 18 de diciembre. Salida: 21 de diciembre. Habitación doble con desayuno incluido. Gracias por elegir nuestro establecimiento."
+  },
+  {
+    "id": 14,
+    "titulo": "Error en producción",
+    "autor": "Sergio Navarro",
+    "asunto": "URGENTE: Error 500 en el servidor",
+    "cuerpo": "Estamos experimentando errores 500 en producción desde esta mañana. Parece que el problema está relacionado con las últimas modificaciones en el sistema de autenticación. He revertido temporalmente el último despliegue. Necesitamos investigar la causa antes de volver a publicar los cambios."
+  },
+  {
+    "id": 15,
+    "titulo": "Boletín semanal",
+    "autor": "The Developer Newsletter",
+    "asunto": "Esta semana en desarrollo web",
+    "cuerpo": "Bienvenido al resumen semanal. Esta semana hablamos de nuevas funcionalidades de TypeScript, mejoras en el rendimiento de React y herramientas para desarrolladores. También incluimos una selección de recursos gratuitos para seguir aprendiendo. ¡Hasta la próxima semana!"
+  }
+]

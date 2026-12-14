@@ -22,7 +22,7 @@ interface WindowStore {
 
 const WINDOW_CONFIG: Record<string, WindowState> = {
     //dock windows
-    radio: {isOpen:false, maximized: false, zIndex: INITIAL_Z_INDEX, data:null},
+    mail: {isOpen:false, maximized: false, zIndex: INITIAL_Z_INDEX, data:null},
     db: {isOpen:false, maximized: false, zIndex: INITIAL_Z_INDEX, data:null},
     map: {isOpen:false, maximized: false, zIndex: INITIAL_Z_INDEX, data:null},
     board: {isOpen:false, maximized: false, zIndex: INITIAL_Z_INDEX, data:null},

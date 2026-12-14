@@ -5,6 +5,10 @@
   --font-workbench: "Workbench", sans-serif;
 }
 
+@theme inline {
+  --font-platypi: var(--font-platypi);
+}
+
 @keyframes scan-line {
   from { top: -100%; }
   to   { top: 100%; }

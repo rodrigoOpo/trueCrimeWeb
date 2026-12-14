@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Mapa from "@/windows/windowsFull/Mapa";
 
 
 /**
